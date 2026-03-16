@@ -1,0 +1,107 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Earthy herbal palette - warm greens, creams, and browns */
+    --background: 0.97 0.008 90;
+    --foreground: 0.22 0.02 55;
+
+    --card: 0.98 0.006 85;
+    --card-foreground: 0.22 0.02 55;
+
+    --popover: 0.98 0.006 85;
+    --popover-foreground: 0.22 0.02 55;
+
+    /* Deep forest green */
+    --primary: 0.38 0.1 145;
+    --primary-foreground: 0.97 0.008 90;
+
+    /* Warm cream secondary */
+    --secondary: 0.93 0.02 80;
+    --secondary-foreground: 0.3 0.04 70;
+
+    --muted: 0.92 0.01 85;
+    --muted-foreground: 0.5 0.02 70;
+
+    /* Golden amber accent */
+    --accent: 0.72 0.12 75;
+    --accent-foreground: 0.2 0.03 55;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.97 0.008 90;
+
+    --border: 0.88 0.015 80;
+    --input: 0.88 0.015 80;
+    --ring: 0.38 0.1 145;
+
+    --radius: 0.5rem;
+
+    --chart-1: 0.45 0.12 145;
+    --chart-2: 0.6 0.1 75;
+    --chart-3: 0.55 0.08 55;
+    --chart-4: 0.38 0.1 145;
+    --chart-5: 0.72 0.12 75;
+
+    --sidebar: 0.95 0.01 85;
+    --sidebar-foreground: 0.22 0.02 55;
+    --sidebar-primary: 0.38 0.1 145;
+    --sidebar-primary-foreground: 0.97 0.008 90;
+    --sidebar-accent: 0.93 0.02 80;
+    --sidebar-accent-foreground: 0.3 0.04 70;
+    --sidebar-border: 0.88 0.015 80;
+    --sidebar-ring: 0.38 0.1 145;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Fraunces", serif;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Decorative grain overlay */
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-text-shadow {
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
